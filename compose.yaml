@@ -1,0 +1,21 @@
+services:
+  khamoshlafz-postgres:
+    image: postgres:18
+    container_name: khamoshlafz-postgres
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env.postgres
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - khamoshlafz_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  khamoshlafz_postgres_data:
+    name: khamoshlafz_postgres_data
