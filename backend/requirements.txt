@@ -4,3 +4,7 @@ psycopg[binary]==3.3.10
 python-dotenv>=1.0,<2
 Pillow>=11,<13
 django-storages[s3]>=1.14,<2
+gunicorn==27.0.1
+whitenoise==6.11.0
+dj-database-url==3.1.2
+dj-database-url==3.1.2
